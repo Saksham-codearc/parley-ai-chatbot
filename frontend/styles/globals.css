@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: 243 239 230;
+  --panel: 250 247 240;
+  --ink: 21 20 18;
+  --muted: 112 106 96;
+  --line: 21 20 18;
+}
+
+.dark {
+  --surface: 18 17 16;
+  --panel: 29 28 25;
+  --ink: 243 239 230;
+  --muted: 161 154 141;
+  --line: 243 239 230;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font-family: "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#__next {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(var(--ink) / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ink) / 0.045) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+::selection {
+  background: #d9ff57;
+  color: #151412;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--ink) / 0.18);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+@layer components {
+  .label {
+    @apply font-mono text-[10px] uppercase tracking-[0.24em] text-muted;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 border border-ink bg-ember px-5 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-night shadow-hard transition-all hover:-translate-x-px hover:-translate-y-px hover:shadow-hard-lg active:translate-x-0 active:translate-y-0 active:shadow-hard-sm disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-ink bg-transparent px-5 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink transition-colors hover:bg-ink hover:text-surface disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-small {
+    @apply inline-flex items-center justify-center gap-2 border border-ink px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors;
+  }
+
+  .field {
+    @apply w-full border border-ink bg-surface px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:bg-panel;
+  }
+
+  .card {
+    @apply border border-ink bg-panel shadow-hard;
+  }
+
+  .link-underline {
+    @apply underline decoration-ember decoration-2 underline-offset-4 transition-colors hover:text-ember;
+  }
+}
